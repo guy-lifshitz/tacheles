@@ -110,6 +110,31 @@
       "severity": "MEDIUM"
     },
     {
+      "tellId": "en-semicolon-antithesis",
+      "enabled": true,
+      "severity": "MEDIUM"
+    },
+    {
+      "tellId": "en-semicolon-density",
+      "enabled": true,
+      "severity": "MEDIUM"
+    },
+    {
+      "tellId": "en-loss-aphorism",
+      "enabled": true,
+      "severity": "HIGH"
+    },
+    {
+      "tellId": "en-telegraphic-fragment",
+      "enabled": true,
+      "severity": "MEDIUM"
+    },
+    {
+      "tellId": "en-closing-nugget-single",
+      "enabled": true,
+      "severity": "LOW"
+    },
+    {
       "tellId": "r-uniform-polish",
       "enabled": false,
       "severity": "HIGH"
