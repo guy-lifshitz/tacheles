@@ -99,7 +99,7 @@ There is also `tacheles compare-drafts <old> <new>`, which checks that a rewrite
 
 Three pieces:
 
-- **Tells** (the detectors) are the individual checks. Each one is a named pattern, a regex or a statistic, that flags one kind of slop. `s-banned-vocab` flags AI words like `delve`; `r-uniform-polish` flags overly even sentence rhythm. There are 43 active (one more is planned), grouped by type (surface, rhythm, concision) and by language (each language adds its own pack). All of them are data in [`src/tells/registry.json`](src/tells/registry.json): an id, how it matches, its message, and a default severity. No tell is hard-coded in the engine.
+- **Tells** (the detectors) are the individual checks. Each one is a named pattern, a regex or a statistic, that flags one kind of slop. `s-banned-vocab` flags AI words like `delve`; `r-uniform-polish` flags overly even sentence rhythm. There are 48 active (one more is planned), grouped by type (surface, rhythm, concision) and by language (each language adds its own pack). All of them are data in [`src/tells/registry.json`](src/tells/registry.json): an id, how it matches, its message, and a default severity. No tell is hard-coded in the engine.
 - **Severity** is HIGH, MEDIUM, or LOW per finding. HIGH fails the run (exit 1); MEDIUM and LOW are reported but never fail. That is the strictness knob.
 - **Profiles** decide which tells run, and at what severity, for a kind of writing. A profile is a JSON file: a list of tell ids with `enabled` and `severity`, plus optional per-tell `params` (thresholds, word-lists, exclusions).
 
@@ -118,14 +118,14 @@ Every check is one named tell: a regex or a statistic that flags one kind of slo
 | `r-sentence-triad` | `It reports the result. It marks the failure. It writes the log.` | `It reports the result and writes a log. Failures get marked inline.` |
 | `ru-kantselyarit` | `В целях обеспечения безопасности данный продукт является решением.` | `Чтобы защитить данные, продукт их шифрует.` |
 
-That is 6 of 39 active tells; the full set is data in [`src/tells/registry.json`](src/tells/registry.json). Profiles decide which of them run, and how hard.
+That is 6 of 48 active tells; the full set is data in [`src/tells/registry.json`](src/tells/registry.json). Profiles decide which of them run, and how hard.
 
 
 ## Model packs
 
 It has separate checks for how different models write, so it catches the slop whatever you drafted with.
 
-- **Claude** leans on rhythm: `it's not X, it's Y` openers, bold one-liner aphorisms, em-dashes.
+- **Claude** leans on rhythm: `it's not X, it's Y` openers, bold one-liner aphorisms, em-dashes, `clause; clause` antithesis (`Your backups still run; they have to be tested.`), `Without X, Y is blind` closers, and participle fragments with no verb (`Keyed on the user ID; never on the IP header.`).
 - **GPT** leans on vocabulary and scaffolding: `delve` / `robust`, `let's dive in`, `whether you're a...`, and almost no em-dashes.
 
 The same idea from each trips different checks:
@@ -147,6 +147,18 @@ gpt-draft.md  (profile: essay-en)
   MEDIUM    line 3  s-gpt-scaffolding  Let's dive
   MEDIUM    line 5  s-whether-opener   Whether you're a seasoned engineer or
 FAIL — 2 HIGH, 2 MEDIUM
+```
+
+Claude's terse register has its own compression habits. Each of these lines passes a spell-checker and a vocabulary list:
+
+```
+$ tacheles check claude-terse.md
+claude-terse.md  (profile: essay-en)
+
+  HIGH      line 1  en-semicolon-antithesis  Your backups still run; nobody restores them.
+  HIGH      line 1  en-loss-aphorism         Without restore drills, the backup is just decoration
+  MEDIUM    line 3  en-telegraphic-fragment  Scoped to the payments network and the two jump hosts.
+FAIL — 2 HIGH, 1 MEDIUM
 ```
 
 These are tendencies, not laws: a GPT draft can still use em-dashes, a Claude draft can still say `delve`. Tacheles does not try to name the model that wrote your text. It flags the slop either way.
@@ -186,6 +198,7 @@ essay.md  (profile: essay-en)
   HIGH      line 3  k-adverbs           rapidly
   HIGH      line 5  s-banned-vocab      seamless
   HIGH      line 5  r-reframe-opener    It's not just about autocomplete; it's
+  HIGH      line 5  en-semicolon-antithesis  It's not just about autocomplete; it's about unlocking creativity at s
   HIGH      line 7  s-ascii-only        enterprise-wide
   HIGH      line 7  s-ascii-only        cross-functional
   HIGH      line 7  s-banned-vocab      intricate
@@ -208,7 +221,8 @@ essay.md  (profile: essay-en)
   MEDIUM   line 15  s-gpt-future-close  the future looks bright
   MEDIUM         —  s-em-dash-density   4 em-dashes / 306 words
   MEDIUM         —  r-sentence-triad    The ×3
-FAIL — 18 HIGH, 11 MEDIUM
+  LOW       line 5  en-closing-nugget-single  The system stands as a foundation for innovation.
+FAIL — 19 HIGH, 11 MEDIUM, 1 LOW
 ```
 
 Every tell, on its line, with a name and a rule behind it: the chatbot opener, the banned vocabulary (`transformative`, `pivotal`, `seamless`), the `it's not X, it's Y` reframe, the `The tool... The assistant... The system...` triad, the em-dash run, the `the future looks bright` close.
@@ -229,10 +243,10 @@ That run used `essay-en`, the strict default. Point it at `technical-en`, built 
 ```
 $ tacheles check essay.md --profile technical-en
 ...
-FAIL — 7 HIGH, 14 MEDIUM, 4 LOW
+FAIL — 7 HIGH, 15 MEDIUM, 5 LOW
 ```
 
-Seven HIGH instead of eighteen. `technical-en` keeps the hard vocabulary and the chatbot opener but drops adverbs, passive voice, and the reframe to MEDIUM or LOW, because documentation plays by different rules. That policy, which tells run and how hard, is all a profile is: one JSON file. Four ship, and you copy one and tune it to your own writing.
+Seven HIGH instead of nineteen. `technical-en` keeps the hard vocabulary and the chatbot opener but drops adverbs, passive voice, and the reframe to MEDIUM or LOW, because documentation plays by different rules. That policy, which tells run and how hard, is all a profile is: one JSON file. Four ship, and you copy one and tune it to your own writing.
 
 ## Profiles
 

@@ -63,7 +63,10 @@ deferred)*, `s-significance-wrap`, `s-hedge-opener`, `s-meta-scaffolding`.
 your darlings." **Step:** the manufactured aphoristic line that closes a paragraph (the wisdom mic-drop, the bolded
 revelation) IS the darling. Delete it. End the paragraph on the last fact instead. A bolded standalone claim
 ("**wall clock ≈ tokens ≈ round trips**") is the same darling wearing bold; cut the bold and fold the claim into prose,
-or drop it. **Detectors:** `r-closing-nugget`, `r-bold-aphorism`.
+or drop it. The conditional-loss mic-drop ("Without logs, the alert is blind.") is a darling too: say what concretely
+breaks instead. A real conditional with an outcome ("Without a valid token, the API returns 401.") stays. A single short
+"X does Y" line that closes a long paragraph gets a LOW flag so you see each one. **Detectors:** `r-closing-nugget`,
+`r-bold-aphorism`, `en-loss-aphorism`, `en-closing-nugget-single`.
 
 ### Pass 7: Drop the rhythm tells (the "100% Opus" layer)
 These are the tells that survive a clean surface pass and still scream machine. **Step:**
@@ -77,6 +80,13 @@ These are the tells that survive a clean surface pass and still scream machine. 
   writes…"). Use two or four, or break the parallelism. → `r-sentence-triad`
 - **Em-dash overuse**: humans dash about once per ~400 words; the machine dashes every 50–80. Reserve for a genuine
   interruption; otherwise comma, period, or restructure. → `s-em-dash-density`
+- **Semicolon antithesis**: two short clauses joined by a semicolon, a point and its mirror ("Your backups still run;
+  they have to be tested."). Keep the clause that carries the point, or join with a real connective. Semicolon lists
+  ("Ports: 80; 443; 8080") are fine. Human writers do this about once per 17,000 words; a model draft can do it every
+  paragraph. → `en-semicolon-antithesis`, `en-semicolon-density`
+- **Telegraphic fragment**: a sentence that opens with a participle and a preposition ("Keyed on…", "Scoped to…",
+  "Built for…") or with "Never/Always + preposition", and has no finite verb ("Keyed on the user ID; never on the IP
+  header."). Give it a subject and a verb. Headings, list items and table cells are exempt. → `en-telegraphic-fragment`
 
 ### Pass 8: Trust the reader
 **King (and the fusion):** don't tell the reader the content mattered; let it matter. **Step:** cut every significance
@@ -145,8 +155,8 @@ performing.
 | First/plain word; omit needless words (D5) | Pass 3 | `k-fancy-word`, `s-banned-vocab`, `s-banned-copula` |
 | Pet phrases (D9) + fresh imagery (D6) | Pass 4 | `k-pet-peeve`, `k-cliche-simile` |
 | 2nd draft = 1st − 10%; cut restatement (D12/R2/R3) | Pass 5 | `k-length-cut` *(planned)*, `s-significance-wrap`, `s-hedge-opener`, `s-meta-scaffolding` |
-| Kill your darlings (R1) | Pass 6 | `r-closing-nugget`, `r-bold-aphorism` |
-| (fusion: de-machine the rhythm) | Pass 7 | `r-reframe-opener`, `r-significance-announce`, `r-italic-drama`, `r-sentence-triad`, `s-em-dash-density` |
+| Kill your darlings (R1) | Pass 6 | `r-closing-nugget`, `r-bold-aphorism`, `en-loss-aphorism`, `en-closing-nugget-single` |
+| (fusion: de-machine the rhythm) | Pass 7 | `r-reframe-opener`, `r-significance-announce`, `r-italic-drama`, `r-sentence-triad`, `s-em-dash-density`, `en-semicolon-antithesis`, `en-semicolon-density`, `en-telegraphic-fragment` |
 | Trust the reader | Pass 8 | `s-significance-wrap`, `r-significance-announce`, `s-rhetorical-qa` |
 | Paragraph is the unit; vary rhythm (R15/R16) | Pass 9 | `r-uniform-polish` |
 

@@ -28,6 +28,7 @@ import { sentenceTriad } from "./detectors/sentenceTriad.js";
 import { makeWordlistDetector } from "./detectors/wordlist.js";
 import { densityStat } from "./detectors/densityStat.js";
 import { regexList } from "./detectors/regexList.js";
+import { semicolonAntithesis, semicolonDensity, telegraphicFragment, closingNuggetSingle } from "./detectors/enProse.js";
 import { resolveDetector, getTellParams } from "./tells/registry.js";
 
 const wordlist = makeWordlistDetector("s-wordlist", "HIGH", "wordlist");
@@ -67,6 +68,10 @@ const DETECTORS: Record<string, DetectorFn> = {
   wordlist,
   densityStat,
   regexList,
+  semicolonAntithesis,
+  semicolonDensity,
+  telegraphicFragment,
+  closingNuggetSingle,
 };
 
 /**
